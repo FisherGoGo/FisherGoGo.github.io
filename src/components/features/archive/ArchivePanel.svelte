@@ -167,7 +167,7 @@
 <div class="card-base archive px-5 py-6 sm:px-9 sm:py-8">
 	<header class="flex flex-wrap items-center justify-between gap-3">
 		<div class="flex items-baseline gap-3">
-			<h1 class="text-3xl font-bold text-90">{i18n(I18nKey.archive)}</h1>
+			<h1 class="page-title text-90">{i18n(I18nKey.archive)}</h1>
 			<span class="text-sm text-60" aria-live="polite"
 				>{countText(count)}</span
 			>

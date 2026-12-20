@@ -20,10 +20,40 @@
 /* Migrate from v3 config */
 @theme {
   --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-signature: "Caveat", "LXGW WenKai", "Kaiti SC", KaiTi, cursive;
 
   --breakpoint-md: 768px;
   --breakpoint-lg: 1280px;
   --breakpoint-xl: 1920px;
+}
+
+/* 站名使用拉丁字母签名字体，正文和交互控件仍沿用无衬线体。 */
+@font-face {
+  font-family: "Caveat";
+  src: url("/assets/font/Caveat-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
+/* 仅保留栏目标题用字。新增栏目缺字时回退到霞鹜文楷。 */
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("/assets/font/MaShanZheng-Titles.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@utility page-title {
+  font-size: clamp(2.15rem, 2rem + 0.45vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+
+  &:lang(zh-CN) {
+    font-family: "Ma Shan Zheng", "LXGW WenKai", "Kaiti SC", KaiTi, var(--font-sans);
+    font-weight: 400;
+    letter-spacing: 0.025em;
+  }
 }
 
 /* 本地可变字重子集，缺少的生僻字使用系统中文字体 */

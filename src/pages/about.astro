@@ -46,7 +46,7 @@ const photos = [
 	</script>
 	<article class="card-base about px-6 py-7 sm:px-10 sm:py-9">
 		<header class="flex items-center justify-between gap-4">
-			<h1 class="text-3xl font-bold text-90">{title}</h1>
+			<h1 class="page-title text-90">{title}</h1>
 			{
 				github && (
 					<a
@@ -101,6 +101,7 @@ const photos = [
 		font-weight: 500;
 	}
 	.about :global(.bio > p:first-child) {
+		font-family: var(--font-signature);
 		font-size: 1.65rem;
 		margin-bottom: 0.25em;
 	}
