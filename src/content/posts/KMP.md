@@ -1,7 +1,7 @@
 ---
-title: "前缀函数与KMP"
+title: "前缀函数与 KMP"
 published: 2025-03-05
-description: "前缀函数 - 我们给定一个长度为 的字符串 ，它的前缀函数被定义为一个长度为 的数组 - 的定义是 的 区间中一对相等的真前缀和真后缀的长度，如果有多对，就取最长的那一对，既 - 如果不存在， - 特别规定 计算 - …"
+description: "从朴素枚举推到线性计算前缀函数，再用它做 KMP 匹配和统计各个前缀的出现次数。"
 tags: ["String", "algorithm"]
 category: "字符串"
 legacySlug: "KMP"

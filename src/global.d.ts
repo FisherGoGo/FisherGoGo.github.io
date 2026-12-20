@@ -1,4 +1,4 @@
-export {};
+import type { IconifyJSON } from "@iconify-json/material-symbols";
 
 declare global {
 	interface HTMLElementTagNameMap {
@@ -57,6 +57,7 @@ declare global {
 		mobileTOCInit?: () => void;
 		initSemifullScrollDetection?: () => void;
 		iconifyLoaded?: boolean;
+		IconifyPreload?: IconifyJSON | IconifyJSON[];
 
 		// CardTOC manager
 		CardTOC?: {

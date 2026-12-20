@@ -1,7 +1,7 @@
 ---
 title: "Summer Problem"
 published: 2025-08-18
-description: "求树上多少条简单路径，其点集满足 刚好为 - 2025.7.18 航电第一场 1007 - 我们定义以下函数： - 我们可以写出一下式子： - 那么就是最基础的莫比乌斯反演，得到 - 统计 是简单的，并查集然后统计连通…"
+description: "2025 年暑期集训题解合集，从树上路径的最小公倍数计数，到「夜世界」「苹果树」等题目的解法。"
 tags: ["DS"]
 category: "竞赛题解"
 legacySlug: "Summer_Problem"

@@ -1,7 +1,7 @@
 ---
 title: "指针"
 published: 2024-11-29
-description: "本篇博客借鉴自OIWiki 内容 - 指针是 变量的地址 ，既每个变量在内存中储存的 地址 ，指针也可以当作变量使用 - 我们可以定义不同类型的指针变量，比如 int，char，double... 等等 ，不过我们也可…"
+description: "用 C++ 示例说明指针的声明、地址偏移，以及把指针作为函数参数的用法。"
 tags: ["pointer"]
 category: "编程基础"
 legacySlug: "pointer"

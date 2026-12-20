@@ -228,14 +228,19 @@
 	};
 </script>
 
-<button
-	on:click={togglePanel}
-	aria-label="Table of Contents"
-	id="mobile-toc-switch"
-	class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90 lg:!hidden theme-switch-btn"
->
-	<Icon icon="material-symbols:format-list-bulleted" class="text-[1.25rem]" />
-</button>
+{#if isHomePage || tocItems.length > 0}
+	<button
+		on:click={togglePanel}
+		aria-label="Table of Contents"
+		id="mobile-toc-switch"
+		class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90 lg:!hidden theme-switch-btn"
+	>
+		<Icon
+			icon="material-symbols:format-list-bulleted"
+			class="text-[1.25rem]"
+		/>
+	</button>
+{/if}
 
 <div
 	id="mobile-toc-panel"

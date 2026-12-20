@@ -1,7 +1,7 @@
 ---
 title: "博弈论"
 published: 2025-03-26
-description: "- 博弈论是研究在一个游戏中多位玩家的策略 - 分为 公平组合游戏 和 非公平组合游戏 - 我们一般见到的大部分为前者 公平组合游戏 Nim游戏 - 我们有 堆物品，每堆有 个，两个玩家轮流取走任意一堆的任意个物品，但…"
+description: "从 Nim 游戏的胜负判断出发，讨论异或和、博弈图与 SG 函数。"
 tags: ["algorithm"]
 category: "数学"
 legacySlug: "Impartial_Game"

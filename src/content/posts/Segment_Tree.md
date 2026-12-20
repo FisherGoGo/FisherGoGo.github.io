@@ -1,7 +1,7 @@
 ---
 title: "线段树"
 published: 2025-07-29
-description: "前言 - 线段树是用来维护 区间信息 的数据结构 - 线段树可以在 的时间复杂度之内实现单点修改、区间修改、区间查询、区间求和、求最大值、最小值等操作 - 学习来源 : alex-wei佬的blog 结构 - 我们用 …"
+description: "从建树、区间修改和查询，到动态开点、线段树分治与合并，整理维护区间信息时常用的写法。"
 tags: ["DS"]
 category: "数据结构"
 legacySlug: "Segment_Tree"

@@ -1,7 +1,7 @@
 ---
 title: "最近公共祖先"
 published: 2025-01-10
-description: "定义 - 最近公共祖先称为 LCA ，就是两个节点的公共祖先中，离根节点最远的那个 - 我们记点集 的最近公共祖先为 或者 性质 - - 如果 是 的祖先，那么 - 如果 不是 的祖先，且 也不是 的祖先，那么 和 位…"
+description: "用倍增预处理每个节点的祖先，先对齐深度，再同时向上跳，找到最近公共祖先。"
 tags: ["graph", "algorithm", "Tree"]
 category: "图论"
 legacySlug: "LCA"

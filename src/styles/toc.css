@@ -1,5 +1,10 @@
 /* TOC 共享样式 */
 
+/* 侧栏会跨页保留，只在当前页面有可跳转的小节时展示目录。 */
+widget-layout[data-id="card-toc"]:not(:has(.toc-item)) {
+  display: none;
+}
+
 /* TOC 滚动容器 */
 .toc-scroll-container {
   overflow-y: auto;

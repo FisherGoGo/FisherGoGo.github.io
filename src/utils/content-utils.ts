@@ -110,6 +110,21 @@ export interface Category {
 	url: string;
 }
 
+// 首页、侧栏和文章页共用顺序。新分类自动排在已有主题之后。
+const categoryOrder = [
+	"深度学习",
+	"计算机网络",
+	"竞赛题解",
+	"图论",
+	"数据结构",
+	"算法技巧",
+	"动态规划",
+	"字符串",
+	"数学",
+	"编程基础",
+	"随笔记录",
+];
+
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
 		return import.meta.env.PROD ? data.draft !== true : true;
@@ -130,9 +145,13 @@ export async function getCategoryList(): Promise<Category[]> {
 		count[categoryName] = count[categoryName] ? count[categoryName] + 1 : 1;
 	});
 
-	const lst = Object.keys(count).sort((a, b) => {
-		return a.toLowerCase().localeCompare(b.toLowerCase());
-	});
+	const rank = (name: string) => {
+		const index = categoryOrder.indexOf(name);
+		return index === -1 ? categoryOrder.length : index;
+	};
+	const lst = Object.keys(count).sort(
+		(a, b) => rank(a) - rank(b) || a.localeCompare(b, "zh-CN"),
+	);
 
 	const ret: Category[] = [];
 	for (const c of lst) {

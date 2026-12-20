@@ -1,6 +1,10 @@
 @reference "tailwindcss";
 
 .custom-md {
+  font-size: clamp(16px, 1.125rem, 18px);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+
   h1 {
     @apply text-3xl;
   }

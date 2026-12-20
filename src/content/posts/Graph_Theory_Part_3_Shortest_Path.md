@@ -3,7 +3,7 @@ title: "图论 Part 3：最短路"
 published: 2026-08-10
 description: "系统整理 0-1 BFS、Dijkstra、Bellman–Ford、Floyd、SPFA、Johnson、k 短路与差分约束等最短路算法和模型。"
 tags: ["GraphAtlas"]
-category: "算法"
+category: "图论"
 draft: false
 comment: true
 lang: "zh_CN"

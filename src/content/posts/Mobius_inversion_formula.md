@@ -1,7 +1,7 @@
 ---
 title: "莫比乌斯反演"
 published: 2025-07-18
-description: "莫比乌斯函数 - 对于常数函数 的迪利克雷逆元，我们将其称为莫比乌斯函数 - 我们不难得出 和 ，其中 为质数，且 为积性函数 - 那么就有以下形式 - 莫比乌斯函数被用于以下莫比乌斯反演公式： - 或者写成狄利克雷卷…"
+description: "从莫比乌斯函数的计算讲到整除分块，用互质数对计数和最大公约数求和练习反演。"
 tags: ["Math"]
 category: "数学"
 legacySlug: "Mobius_inversion_formula"

@@ -1,7 +1,7 @@
 ---
 title: "树链剖分"
 published: 2025-01-10
-description: "前言 - 树链剖分用于将树分割成若干条链的形式，以维护树上路径的信息 - 具体来说，将整棵树剖分为若干条链，使它组合成线性结构，然后用其他的数据结构维护信息 - 树链剖分 有多种形式，如 重链剖分 、 长链剖分 或者用…"
+description: "用两次 DFS 划分重链，把树上路径和子树转成区间，再用链顶求最近公共祖先。"
 tags: ["algorithm", "Tree", "graph"]
 category: "图论"
 legacySlug: "Tree_Cut"

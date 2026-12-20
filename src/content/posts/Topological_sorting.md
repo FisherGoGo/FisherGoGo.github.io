@@ -1,7 +1,7 @@
 ---
 title: "拓扑排序"
 published: 2025-01-07
-description: "概念 - 在一个DAG 中，我们将图中的顶点线性排序，使得对于任何顶点 到 的有向边，都可以有 在 的前边 - 在 中，如果 到 有边连接，那么 依赖于 ，如果有路径抵达，那么称 间接依赖于 ，那么拓扑排序就是使排在前…"
+description: "有向无环图中的顶点如何依次排好？从 AOV 网和 AOE 网说到按入度排序的 Kahn 算法。"
 tags: ["graph", "algorithm"]
 category: "图论"
 legacySlug: "Topological_sorting"

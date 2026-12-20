@@ -17,7 +17,7 @@ export const LinkPresets: Record<LinkPreset, NavBarLink> = {
 	[LinkPreset.Archive]: {
 		name: i18n(I18nKey.archive),
 		url: "/archive/",
-		icon: "material-symbols:archive",
+		icon: "material-symbols:menu-book",
 	},
 	[LinkPreset.Friends]: {
 		name: i18n(I18nKey.friends),

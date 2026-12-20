@@ -1,7 +1,7 @@
 ---
 title: "STL 结构"
 published: 2024-11-24
-description: "队列 queue 内容 - 队列是一种前出后进的C++自带的结构 - 每个元素从队尾进来，并且从队首出去 函数 - 要使用队列必须调用 queue 函数库，下方代码创建了一个名为 q 数据类型为整形的队列 优先队列 -…"
+description: "整理 C++ 中队列、优先队列、栈、set 和 map 的常用操作与应用。"
 tags: ["stl"]
 category: "编程基础"
 legacySlug: "STL _Structure"

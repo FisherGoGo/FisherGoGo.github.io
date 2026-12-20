@@ -3,8 +3,16 @@ import type { Translation } from "../translation";
 
 export const en: Translation = {
 	[Key.home]: "Home",
-	[Key.about]: "About",
-	[Key.archive]: "Archive",
+	[Key.about]: "About me",
+	[Key.archive]: "Articles",
+	[Key.byTopic]: "By topic",
+	[Key.byDate]: "By date",
+	[Key.archiveSearch]: "Search topics, titles or tags",
+	[Key.clearSearch]: "Clear search",
+	[Key.expandAll]: "Expand all",
+	[Key.collapseAll]: "Collapse all",
+	[Key.noMatchingPosts]: "No matching articles",
+	[Key.allPosts]: "View all articles",
 	[Key.search]: "Search",
 	[Key.other]: "Other",
 

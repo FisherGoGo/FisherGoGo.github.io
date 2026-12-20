@@ -1,7 +1,7 @@
 ---
 title: "滑动窗口"
 published: 2024-11-18
-description: "作用 - 长度为k的窗口在一个数列中滑动 - 处理长度为k的序列中的数据问题，比如求连续区间内最大最小值 实现 - 用一个 Q 队列存储当前窗口里的数，Num最左侧的元素既当前窗口最大（小）值 - 如果是求最大值， Q…"
+description: "窗口每次向右移动一格，怎样快速更新最大值和最小值？用单调队列维护仍有可能成为答案的元素。"
 tags: ["algorithm"]
 category: "算法技巧"
 legacySlug: "Slide_Windows"

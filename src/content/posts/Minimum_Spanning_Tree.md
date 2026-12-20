@@ -1,7 +1,7 @@
 ---
 title: "最小生成树"
 published: 2025-01-06
-description: "最小生成树 MST - MST 指边权合最小的生成树，而 生成树 指对于一个有 个点的图，有 条无向边，只有连通图有最小生成树 - 我们有两个算法求最小生成树，分别是 Prim 和 kruskal Prim - Pri…"
+description: "对照 Prim 和 Kruskal 的选边方式与实现，再用「网络稳定性」这道题练习 Kruskal 重构树。"
 tags: ["graph", "algorithm", "Tree"]
 category: "图论"
 legacySlug: "Minimum_Spanning_Tree"

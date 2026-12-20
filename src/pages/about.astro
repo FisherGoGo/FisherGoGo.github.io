@@ -1,11 +1,13 @@
 ---
-import { PageHeader } from "@components/features/page-header";
 import Markdown from "@components/misc/Markdown.astro";
 import { getEntry, render } from "astro:content";
+import { Icon } from "astro-icon/components";
 
+import { profileConfig } from "../config";
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
 
 const aboutPost = await getEntry("spec", "about");
 
@@ -15,23 +17,117 @@ if (!aboutPost) {
 
 const { Content } = await render(aboutPost);
 const title = i18n(I18nKey.about);
+const github = profileConfig.links.find((link) => link.name === "GitHub");
+const photos = [
+	{
+		album: "2025-01-05-summer-palace",
+		label: "一月，颐和园",
+		alt: "晴空下的佛香阁",
+	},
+	{
+		album: "2025-04-06-yuyuantan",
+		label: "四月，玉渊潭",
+		alt: "透过阳光的粉色花枝",
+	},
+	{
+		album: "2025-08-17-olympic-forest-park",
+		label: "八月，奥森",
+		alt: "林荫前的一片白色草穗",
+	},
+];
 ---
 
-<MainGridLayout title={title}>
-	<!-- 引入右侧边栏布局管理器 -->
+<MainGridLayout
+	title={title}
+	description="我是 Fisher，在中国传媒大学读数字媒体技术。这里有我的算法题解、深度学习笔记和照片。"
+>
 	<script>
 		import("../scripts/right-sidebar-layout.js");
 	</script>
-	<div
-		class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32"
-	>
-		<div class="card-base z-10 px-9 py-6 relative w-full">
-			<PageHeader title={title} />
+	<article class="card-base about px-6 py-7 sm:px-10 sm:py-9">
+		<header class="flex items-center justify-between gap-4">
+			<h1 class="text-3xl font-bold text-90">{title}</h1>
+			{
+				github && (
+					<a
+						class="btn-plain scale-animation rounded-lg gap-2 px-3 h-11 font-medium"
+						href={github.url}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<Icon name="fa7-brands:github" class="text-xl" />
+						{github.name}
+					</a>
+				)
+			}
+		</header>
 
-			<!-- 从MD文件读取的内容 -->
-			<Markdown class="mt-2">
-				<Content />
-			</Markdown>
+		<Markdown class="bio">
+			<Content />
+		</Markdown>
+
+		<div class="grid grid-cols-3 gap-2 sm:gap-4">
+			{
+				photos.map(({ album, label, alt }) => (
+					<a
+						class="photo transition-colors duration-150"
+						href={url(`/albums/${album}/`)}
+					>
+						<img
+							src={url(`/images/albums/${album}/cover.webp`)}
+							alt={alt}
+							width="1200"
+							height="900"
+							loading="lazy"
+						/>
+						<span>{label}</span>
+					</a>
+				))
+			}
 		</div>
-	</div>
+	</article>
 </MainGridLayout>
+
+<style>
+	.about :global(.bio) {
+		margin-block: 1.6rem;
+	}
+	.about :global(.bio > p) {
+		margin-block: 0.9em;
+	}
+	.about :global(.bio > p:first-child),
+	.photo span {
+		font-family: "LXGW WenKai", "Kaiti SC", KaiTi, cursive;
+		font-weight: 500;
+	}
+	.about :global(.bio > p:first-child) {
+		font-size: 1.65rem;
+		margin-bottom: 0.25em;
+	}
+	.about :global(.bio a) {
+		color: var(--btn-content);
+	}
+	.photo {
+		color: var(--content-meta);
+		text-align: center;
+		font-size: clamp(13px, 1.15rem, 19px);
+	}
+	.photo img {
+		width: 100%;
+		border-radius: 0.55rem;
+		object-fit: cover;
+		margin-bottom: 0.6rem;
+	}
+	.photo:hover {
+		color: var(--btn-content);
+	}
+	.about :global(a:focus-visible) {
+		outline: 2px solid var(--btn-content);
+		outline-offset: 4px;
+	}
+	@media (max-width: 40rem) {
+		.photo img {
+			aspect-ratio: 1;
+		}
+	}
+</style>

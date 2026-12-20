@@ -19,11 +19,20 @@
 
 /* Migrate from v3 config */
 @theme {
-  --font-sans: "ZenMaruGothic-Medium", "LXGW WenKai", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 
   --breakpoint-md: 768px;
   --breakpoint-lg: 1280px;
   --breakpoint-xl: 1920px;
+}
+
+/* 本地可变字重子集，缺少的生僻字使用系统中文字体 */
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("/assets/font/NotoSansSC.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 /* 导入 ZenMaruGothic-Medium 字体 */

@@ -3,8 +3,16 @@ import type { Translation } from "../translation";
 
 export const ja: Translation = {
 	[Key.home]: "ホーム",
-	[Key.about]: "このブログについて",
-	[Key.archive]: "アーカイブ",
+	[Key.about]: "自己紹介",
+	[Key.archive]: "記事",
+	[Key.byTopic]: "テーマ別",
+	[Key.byDate]: "日付順",
+	[Key.archiveSearch]: "テーマ・タイトル・タグを検索",
+	[Key.clearSearch]: "検索をクリア",
+	[Key.expandAll]: "すべて展開",
+	[Key.collapseAll]: "すべて折りたたむ",
+	[Key.noMatchingPosts]: "該当する記事がありません",
+	[Key.allPosts]: "すべての記事を見る",
 	[Key.search]: "検索",
 	[Key.other]: "その他",
 

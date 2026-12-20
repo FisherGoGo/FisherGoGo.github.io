@@ -3,7 +3,7 @@ title: "图论 Part 2：树"
 published: 2026-08-08
 description: "系统整理树的基础概念、DFS 序、直径、中心、重心、最近公共祖先与树上差分。"
 tags: ["GraphAtlas"]
-category: "算法"
+category: "图论"
 draft: false
 comment: true
 lang: "zh_CN"

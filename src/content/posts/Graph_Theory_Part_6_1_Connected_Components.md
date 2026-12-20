@@ -3,7 +3,7 @@ title: "图论 Part 6.1：连通分量"
 published: 2026-08-15
 description: "系统整理强连通分量、Tarjan、缩点、边双与点双连通分量、圆方树以及强定向。"
 tags: ["GraphAtlas"]
-category: "算法"
+category: "图论"
 draft: false
 comment: true
 lang: "zh_CN"

@@ -1,7 +1,7 @@
 ---
 title: "快速傅里叶变换と快速数论变换"
 published: 2025-07-26
-description: "多项式 系数表示法 - 对于一个 次数界 （最高次数小于 ）的多项式 可以写为 - 这个表示法可以由向量 唯一确定 - 对于求值，我们可以用 霍纳法则 在 内算出 - 对于算加法，我们逐次相加，既 ，复杂度也是 - 但…"
+description: "从多项式乘法和卷积推导 FFT 的分治过程，再用原根将计算搬到模意义下，附 FFT 和 NTT 模板。"
 tags: ["Math"]
 category: "数学"
 legacySlug: "Fast_Fourier_Transform"

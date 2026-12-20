@@ -3,8 +3,16 @@ import type { Translation } from "../translation";
 
 export const zh_TW: Translation = {
 	[Key.home]: "首頁",
-	[Key.about]: "關於我們",
-	[Key.archive]: "歸檔",
+	[Key.about]: "關於我",
+	[Key.archive]: "文章",
+	[Key.byTopic]: "按主題",
+	[Key.byDate]: "按時間",
+	[Key.archiveSearch]: "搜尋主題、標題或標籤",
+	[Key.clearSearch]: "清除搜尋",
+	[Key.expandAll]: "全部展開",
+	[Key.collapseAll]: "全部收合",
+	[Key.noMatchingPosts]: "沒有符合條件的文章",
+	[Key.allPosts]: "查看全部文章",
 	[Key.search]: "搜尋",
 	[Key.other]: "其他",
 
@@ -43,8 +51,8 @@ export const zh_TW: Translation = {
 	[Key.wordsCount]: "字",
 	[Key.minuteCount]: "分鐘",
 	[Key.minutesCount]: "分鐘",
-	[Key.postCount]: "篇文章",
-	[Key.postsCount]: "篇文章",
+	[Key.postCount]: "篇",
+	[Key.postsCount]: "篇",
 
 	[Key.themeColor]: "主題色",
 

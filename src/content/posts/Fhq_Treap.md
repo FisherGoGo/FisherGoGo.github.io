@@ -1,7 +1,7 @@
 ---
 title: "Fhq Treap"
 published: 2024-11-26
-description: "内容 - 强推教学视频【AgOHの数据结构】平衡树专题之贰 fhq Treap（无旋Treap） - fhq treap 是一种由范浩强大神提出的数据结构 - 它不同于普通平衡树，它简单易懂，支持操作多，代码简单 大部…"
+description: "用分裂和合并实现无旋 Treap，处理插入、删除、排名、前驱后继和区间操作。"
 tags: ["DS"]
 category: "数据结构"
 legacySlug: "Fhq_Treap"

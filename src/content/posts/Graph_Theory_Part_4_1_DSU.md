@@ -3,7 +3,7 @@ title: "图论 Part 4.1：并查集"
 published: 2026-08-11
 description: "系统整理并查集的基本操作、按秩合并、带权与扩展域并查集、可撤销并查集及离线动态连通性。"
 tags: ["GraphAtlas"]
-category: "算法"
+category: "图论"
 draft: false
 comment: true
 lang: "zh_CN"

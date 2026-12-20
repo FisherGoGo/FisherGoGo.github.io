@@ -1,7 +1,7 @@
 ---
 title: "数论基础"
 published: 2024-12-16
-description: "前言 - 这篇只算是自己的一个笔记，从此视频学习 - 本篇会从整除，取余等概念开始，涉及 GCD，LCM，裴蜀定理 等内容 整除&取余 - 若 ，则称 整除 ，写作 - 若 ，则称 不整除 ，写作 - 若 ，则 - 取…"
+description: "从整除和取余开始，整理快速幂、扩展欧几里得算法、逆元、素数筛与欧拉函数。"
 tags: ["Math"]
 category: "数学"
 legacySlug: "Number_Theory_Base"

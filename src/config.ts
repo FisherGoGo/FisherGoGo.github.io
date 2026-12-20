@@ -25,7 +25,7 @@ const SITE_LANG = "zh_CN"; // 语言代码，例如：'en', 'zh_CN', 'ja' 等。
 const SITE_TIMEZONE = 8; //设置你的网站时区 from -12 to 12 default in UTC+8
 export const siteConfig: SiteConfig = {
 	title: "Fisher",
-	subtitle: "ACM Note · 算法与生活随笔",
+	subtitle: "算法、深度学习与生活随笔",
 	siteURL: "https://fishergogo.github.io/", // 请替换为你的站点URL，以斜杠结尾
 	siteStartDate: "2024-11-18", // 站点开始运行日期，用于站点统计组件计算运行天数
 
@@ -99,7 +99,7 @@ export const siteConfig: SiteConfig = {
 		allowSwitch: true,
 		// 文章列表页分类导航条配置
 		categoryBar: {
-			enable: true, // 是否在文章列表页显示分类导航条
+			enable: false, // 首页直接显示最新文章，分类导航放在文章页
 		},
 	},
 
@@ -155,7 +155,7 @@ export const siteConfig: SiteConfig = {
 			title: "Fisher", // 主页横幅主标题
 
 			subtitle: [
-				"ACM Note · 算法与生活随笔",
+				"算法、深度学习与生活随笔",
 				"Do Whatever Just to Stay Alive",
 			],
 			typewriter: {
@@ -198,18 +198,16 @@ export const siteConfig: SiteConfig = {
 		// 注意：自定义字体需要在 src/styles/main.css 中引入字体文件
 		// 注意：字体子集优化功能目前仅支持 TTF 格式字体,开启后需要在生产环境才能看到效果,在Dev环境下显示的是浏览器默认字体!
 		asciiFont: {
-			// 英文字体 - 优先级最高
-			// 指定为英文字体则无论字体包含多大范围，都只会保留 ASCII 字符子集
-			fontFamily: "ZenMaruGothic-Medium",
-			fontWeight: "500",
+			// 正文中英文使用同一字体，保留特设页使用的圆体子集
+			fontFamily: "",
+			fontWeight: "400",
 			localFonts: ["ZenMaruGothic-Medium.ttf"],
 			enableCompress: true, // 启用字体子集优化，减少字体文件大小
 		},
 		cjkFont: {
-			// 中日韩字体 - 作为回退字体
-			fontFamily: "LXGW WenKai",
-			fontWeight: "500",
-			localFonts: ["LXGWWenKai-Medium.ttf"],
+			fontFamily: "Noto Sans SC",
+			fontWeight: "400",
+			localFonts: ["NotoSansSC.woff2", "LXGWWenKai-Medium.ttf"],
 			enableCompress: true, // 启用字体子集优化，减少字体文件大小
 		},
 	},
@@ -243,11 +241,6 @@ export const fullscreenWallpaperConfig: FullscreenWallpaperConfig = {
 export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
-		{
-			name: "文章目录",
-			url: "/directory/",
-			icon: "material-symbols:menu-book",
-		},
 		LinkPreset.Archive,
 		LinkPreset.Timeline,
 		LinkPreset.Albums,

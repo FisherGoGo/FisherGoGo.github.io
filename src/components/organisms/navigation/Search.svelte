@@ -335,8 +335,8 @@
 				class="transition text-90 inline-flex font-bold group-hover:text-[var(--primary)]"
 			>
 				{item.meta.title}<Icon
-					icon="fa7-solid:chevron-right"
-					class="transition text-[0.75rem] translate-x-1 my-auto text-[var(--primary)]"
+					icon="material-symbols:chevron-right-rounded"
+					class="transition text-[1.25rem] translate-x-1 my-auto text-[var(--primary)]"
 				></Icon>
 			</div>
 			<div class="transition text-sm text-50">

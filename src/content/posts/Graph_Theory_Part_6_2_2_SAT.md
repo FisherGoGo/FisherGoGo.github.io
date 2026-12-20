@@ -3,7 +3,7 @@ title: "图论 Part 6.2：2-SAT"
 published: 2026-08-15
 description: "从蕴含图与强连通分量出发，整理 2-SAT 的建模、可满足性判断、方案构造与字典序求解。"
 tags: ["GraphAtlas"]
-category: "算法"
+category: "图论"
 draft: false
 comment: true
 lang: "zh_CN"

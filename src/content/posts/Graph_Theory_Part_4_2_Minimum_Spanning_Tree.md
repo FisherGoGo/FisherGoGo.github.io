@@ -3,7 +3,7 @@ title: "图论 Part 4.2：最小生成树"
 published: 2026-08-11
 description: "系统整理 Kruskal、Prim、次小生成树、Kruskal 重构树、Borůvka 与朱刘算法等生成树内容。"
 tags: ["GraphAtlas"]
-category: "算法"
+category: "图论"
 draft: false
 comment: true
 lang: "zh_CN"

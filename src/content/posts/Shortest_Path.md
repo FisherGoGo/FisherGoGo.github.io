@@ -1,7 +1,7 @@
 ---
 title: "最短路"
 published: 2025-01-06
-description: "前言 - 字面意思，最短路算法就是求最短路径的算法，一般有 Dijkstra 、 Spfa 和 Floyd 三种 Floyd - Floyd 算法主要用动态规划的思想来求多源最短路问题，它可以求出任意一点 到任意一点 …"
+description: "整理 Floyd、Dijkstra 和 SPFA 的实现，记录堆优化的写法和 Johnson 算法的思路。"
 tags: ["graph", "algorithm"]
 category: "图论"
 legacySlug: "Shortest_Path"

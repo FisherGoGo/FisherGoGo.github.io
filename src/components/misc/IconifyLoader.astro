@@ -1,4 +1,6 @@
 ---
+import { icons as symbols } from "@iconify-json/material-symbols";
+
 // 全局Iconify加载器组件
 // 在页面头部加载，确保图标库尽早可用
 
@@ -9,10 +11,36 @@ export interface Props {
 }
 
 const { preloadIcons = [], timeout = 10000, retryCount = 3 } = Astro.props;
+
+// 只把常驻按钮需要的图标写入页面，避免导航依赖外部图标服务。
+const controls = [
+	"search",
+	"chevron-right-rounded",
+	"format-list-bulleted",
+	"close",
+	"wb-sunny-outline-rounded",
+	"dark-mode-outline-rounded",
+	"image-outline",
+	"wallpaper",
+	"hide-image-outline",
+	"music-note-rounded",
+	"error",
+];
+const controlIcons = {
+	prefix: symbols.prefix,
+	width: symbols.width,
+	height: symbols.height,
+	icons: Object.fromEntries(
+		controls.map((name) => [name, symbols.icons[name]]),
+	),
+};
 ---
 
 <!-- Iconify图标库加载器 -->
-<script is:inline define:vars={{ preloadIcons, timeout, retryCount }}>
+<script
+	is:inline
+	define:vars={{ preloadIcons, timeout, retryCount, controlIcons }}
+>
 	// 全局图标加载逻辑
 	(function () {
 		"use strict";
@@ -22,6 +50,9 @@ const { preloadIcons = [], timeout = 10000, retryCount = 3 } = Astro.props;
 			return;
 		}
 		window.__iconifyLoaderInitialized = true;
+		window.IconifyPreload = [controlIcons].concat(
+			window.IconifyPreload || [],
+		);
 
 		// 图标加载器类
 		class IconifyLoader {

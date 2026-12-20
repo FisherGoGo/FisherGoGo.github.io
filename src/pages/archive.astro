@@ -1,51 +1,28 @@
 ---
 import ArchivePanel from "@components/features/archive/ArchivePanel.svelte";
-import CategoryBar from "@components/features/posts/CategoryBar.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPostsList } from "@utils/content-utils";
+import { getCategoryList, getSortedPostsList } from "@utils/content-utils";
+import { formatDateToYYYYMMDD } from "@utils/date-utils";
 
-import { siteConfig } from "../config";
-
-const sortedPostsList = await getSortedPostsList();
-
-const showCategoryBar = siteConfig.postListLayout.categoryBar?.enable ?? false;
-
-// 1. 修复类型兼容性：将 category 的 null 转换为 undefined
-const posts = sortedPostsList.map((post) => ({
-	...post,
-	data: {
-		...post.data,
-		category: post.data.category === null ? undefined : post.data.category,
-	},
+const categories = await getCategoryList();
+const posts = (await getSortedPostsList()).map(({ data, id, url }) => ({
+	id,
+	url,
+	title: data.title,
+	category: data.category?.trim() || i18n(I18nKey.uncategorized),
+	tags: data.tags,
+	date: formatDateToYYYYMMDD(data.published),
 }));
-
-// 2. 提取所有标签 (去重)
-const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
-
-// 3. 提取所有分类 (去重且过滤掉 undefined)
-const categories = [
-	...new Set(
-		posts
-			.map((post) => post.data.category)
-			.filter((c): c is string => typeof c === "string"),
-	),
-];
 ---
 
-<MainGridLayout title={i18n(I18nKey.archive)}>
-	{showCategoryBar && <CategoryBar />}
-	<!-- 引入右侧边栏布局管理器 -->
+<MainGridLayout
+	title={i18n(I18nKey.archive)}
+	description="按主题或时间浏览 Fisher 的算法笔记、竞赛题解、课程笔记和生活随笔。"
+>
 	<script>
 		import("../scripts/right-sidebar-layout.js");
 	</script>
-
-	<!-- 修复：补全缺失的 tags 和 categories 属性 -->
-	<ArchivePanel
-		sortedPosts={posts}
-		tags={tags}
-		categories={categories}
-		client:only="svelte"
-	/>
+	<ArchivePanel {posts} {categories} client:load />
 </MainGridLayout>
