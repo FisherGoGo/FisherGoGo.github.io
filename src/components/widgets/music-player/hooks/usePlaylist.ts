@@ -115,39 +115,37 @@ export function playSong(state: PlaylistState, index: number): boolean {
 }
 
 export async function fetchMetingPlaylist(
-	state: PlaylistState,
-	meting_api: string,
-	meting_server: string,
-	meting_type: string,
-	meting_id: string,
-	onLoadStart: () => void,
-	onLoadEnd: () => void,
-	showError: (message: string) => void,
-): Promise<void> {
-	if (!meting_api || !meting_id) {
-		return;
+	api: string,
+	server: string,
+	type: string,
+	id: string,
+): Promise<Song[]> {
+	if (!api || !id) {
+		throw new Error("Missing playlist URL or ID");
 	}
-
-	onLoadStart();
-	const apiUrl = meting_api
-		.replace(":server", meting_server)
-		.replace(":type", meting_type)
-		.replace(":id", meting_id)
+	const apiUrl = api
+		.replace(":server", server)
+		.replace(":type", type)
+		.replace(":id", id)
 		.replace(":auth", "")
 		.replace(":r", Date.now().toString());
 
-	try {
-		const res = await fetch(apiUrl);
-		if (!res.ok) {
-			throw new Error("meting api error");
-		}
-		const list: MetingSong[] = await res.json();
-		state.playlist = list.map(convertMetingSong);
-		onLoadEnd();
-	} catch (e) {
-		showError(i18n(Key.musicPlayerErrorPlaylist));
-		onLoadEnd();
+	const res = await fetch(apiUrl, { signal: AbortSignal.timeout(8000) });
+	if (!res.ok) {
+		throw new Error(`Playlist HTTP ${res.status}`);
 	}
+	const data = await res.json();
+	const songs = Array.isArray(data)
+		? data
+				.filter(
+					(song) => typeof song?.url === "string" && song.url.trim(),
+				)
+				.map(convertMetingSong)
+		: [];
+	if (!songs.length) {
+		throw new Error("No usable tracks in playlist");
+	}
+	return songs;
 }
 
 export function loadLocalPlaylist(

@@ -265,8 +265,12 @@ async function fetchMetingPlaylistText() {
 			.replace(":auth", "")
 			.replace(":r", Date.now().toString());
 
-		console.log("ℹ Fetching music playlist from Meting API...");
-		console.log(`  URL: ${apiUrl}`);
+		const isBuiltPlaylist = apiUrl === "/api/playlist.json";
+		console.log(
+			isBuiltPlaylist
+				? "ℹ Reading built playlist..."
+				: "ℹ Fetching music playlist from Meting API...",
+		);
 
 		// 设置请求超时
 		const controller = new AbortController();
@@ -275,13 +279,19 @@ async function fetchMetingPlaylistText() {
 		const textSet = new Set();
 
 		try {
-			const response = await fetch(apiUrl, {
-				signal: controller.signal,
-				headers: {
-					"User-Agent":
-						"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-				},
-			});
+			const response = isBuiltPlaylist
+				? new Response(
+						fs.readFileSync(
+							path.join(__dirname, "../dist/api/playlist.json"),
+						),
+					)
+				: await fetch(apiUrl, {
+						signal: controller.signal,
+						headers: {
+							"User-Agent":
+								"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+						},
+					});
 			clearTimeout(timeoutId);
 
 			if (!response.ok) {
@@ -296,9 +306,7 @@ async function fetchMetingPlaylistText() {
 				throw new Error("API response is not an array");
 			}
 
-			console.log(
-				`✓ Successfully fetched ${playlist.length} songs from Meting API`,
-			);
+			console.log(`✓ Read ${playlist.length} songs for font compression`);
 
 			// 提取歌曲信息中的文字
 			let songCount = 0;

@@ -17,7 +17,7 @@
 		? `收起音乐控制中心：${currentSongTitle}`
 		: `打开音乐控制中心：${currentSongTitle}`;
 	$: statusIcon = state.isLoading
-		? "svg-spinners:90-ring-with-bg"
+		? "material-symbols:progress-activity"
 		: "material-symbols:music-note-rounded";
 
 	onMount(() => {
@@ -42,7 +42,10 @@
 	on:click={toggleControlCenter}
 >
 	<span class="music-fab__icon" aria-hidden="true">
-		<Icon icon={statusIcon} />
+		<Icon
+			icon={statusIcon}
+			class={state.isLoading ? "motion-safe:animate-spin" : ""}
+		/>
 	</span>
 
 	{#if state.isPlaying}

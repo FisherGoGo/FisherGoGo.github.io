@@ -7,6 +7,7 @@ import {
 	SKIP_ERROR_DELAY,
 	STORAGE_KEY_VOLUME,
 } from "@/components/widgets/music-player/constants";
+import { fetchMetingPlaylist } from "@/components/widgets/music-player/hooks/usePlaylist";
 import type { RepeatMode, Song } from "@/components/widgets/music-player/types";
 import { musicPlayerConfig } from "@/config";
 
@@ -28,7 +29,6 @@ export interface MusicPlayerState {
 	isExpanded: boolean;
 	isHidden: boolean;
 	autoplayFailed: boolean;
-	willAutoPlay: boolean;
 }
 
 function getAssetPath(path: string): string {
@@ -48,6 +48,8 @@ class MusicPlayerStore {
 	private audio: HTMLAudioElement | null = null;
 	private state: MusicPlayerState;
 	private isInitialized = false;
+	private skipTimer?: ReturnType<typeof setTimeout>;
+	private failedTracks = 0;
 	private unregisterInteraction: (() => void) | undefined;
 	private listeners = new Set<(state: MusicPlayerState) => void>();
 
@@ -74,7 +76,6 @@ class MusicPlayerStore {
 			isExpanded: false,
 			isHidden: false,
 			autoplayFailed: false,
-			willAutoPlay: false,
 		};
 	}
 
@@ -128,12 +129,19 @@ class MusicPlayerStore {
 		this.audio.muted = this.state.isMuted;
 
 		this.audio.addEventListener("play", () => {
+			this.state.autoplayFailed = false;
 			this.state.isPlaying = true;
+			this.broadcastState();
+		});
+
+		this.audio.addEventListener("playing", () => {
+			this.state.isLoading = false;
 			this.broadcastState();
 		});
 
 		this.audio.addEventListener("pause", () => {
 			this.state.isPlaying = false;
+			this.state.isLoading = false;
 			this.broadcastState();
 		});
 
@@ -156,7 +164,7 @@ class MusicPlayerStore {
 			this.handleAudioLoaded();
 		});
 
-		this.audio.addEventListener("loadstart", () => {
+		this.audio.addEventListener("waiting", () => {
 			this.state.isLoading = true;
 			this.broadcastState();
 		});
@@ -175,18 +183,20 @@ class MusicPlayerStore {
 
 	private handleAudioError(): void {
 		this.state.isLoading = false;
-		this.showError(i18n(Key.musicPlayerErrorSong));
-
-		if (this.state.playlist.length > 1) {
-			setTimeout(() => this.next(true), SKIP_ERROR_DELAY);
-		} else if (this.state.playlist.length <= 1) {
+		this.state.isPlaying = false;
+		this.failedTracks++;
+		if (this.failedTracks >= this.state.playlist.length) {
 			this.showError(i18n(Key.musicPlayerErrorEmpty));
+			this.failedTracks = 0;
+			return;
 		}
-		this.broadcastState();
+		this.showError(i18n(Key.musicPlayerErrorSong));
+		this.skipTimer = setTimeout(() => this.next(true), SKIP_ERROR_DELAY);
 	}
 
 	private handleAudioLoaded(): void {
 		this.state.isLoading = false;
+		this.failedTracks = 0;
 		if (this.audio?.duration && this.audio.duration > 1) {
 			this.state.duration = Math.floor(this.audio.duration);
 			this.state.currentSong = {
@@ -195,15 +205,6 @@ class MusicPlayerStore {
 			};
 		}
 
-		if (this.state.willAutoPlay || this.state.isPlaying) {
-			const playPromise = this.audio?.play();
-			if (playPromise !== undefined) {
-				playPromise.catch(() => {
-					this.state.autoplayFailed = true;
-					this.state.isPlaying = false;
-				});
-			}
-		}
 		this.broadcastState();
 	}
 
@@ -246,122 +247,57 @@ class MusicPlayerStore {
 	}
 
 	private async loadPlaylist(): Promise<void> {
-		const mode = musicPlayerConfig.mode ?? "meting";
-		const meting_api =
-			musicPlayerConfig.meting_api ??
-			"https://www.bilibili.uno/api?server=:server&type=:type&id=:id&auth=:auth&r=:r";
-		const meting_id = musicPlayerConfig.id ?? "14164869977";
-		const meting_server = musicPlayerConfig.server ?? "netease";
-		const meting_type = musicPlayerConfig.type ?? "playlist";
-
+		const { mode, meting_api, server, type, id } = musicPlayerConfig;
+		const audio = this.audio;
+		let playlist = [...LOCAL_PLAYLIST];
 		if (mode === "meting") {
-			await this.fetchMetingPlaylist(
-				meting_api,
-				meting_server,
-				meting_type,
-				meting_id,
-			);
-		} else {
-			this.loadLocalPlaylist();
+			this.state.isLoading = true;
+			this.broadcastState();
+			try {
+				playlist = await fetchMetingPlaylist(
+					meting_api,
+					server,
+					type,
+					id,
+				);
+			} catch (error) {
+				// eslint-disable-next-line no-console -- 保留诊断信息，正常回退时不打扰读者。
+				console.warn(
+					"Playlist unavailable, using bundled music.",
+					error,
+				);
+			}
 		}
-	}
 
-	private async fetchMetingPlaylist(
-		api: string,
-		server: string,
-		type: string,
-		id: string,
-	): Promise<void> {
-		if (!api || !id) {
+		if (!audio || this.audio !== audio) {
 			return;
 		}
-
-		this.state.isLoading = true;
-		this.broadcastState();
-
-		const apiUrl = api
-			.replace(":server", server)
-			.replace(":type", type)
-			.replace(":id", id)
-			.replace(":auth", "")
-			.replace(":r", Date.now().toString());
-
-		try {
-			const res = await fetch(apiUrl);
-			if (!res.ok) {
-				throw new Error("meting api error");
-			}
-			const list: any[] = await res.json();
-			this.state.playlist = list.map((song) =>
-				this.convertMetingSong(song),
-			);
-			this.state.isLoading = false;
-
-			if (this.state.playlist.length > 0) {
-				this.loadSong(this.state.playlist[0], false);
-			}
-		} catch (e) {
+		this.state.isLoading = false;
+		this.state.playlist = playlist;
+		this.state.currentIndex = 0;
+		if (playlist.length === 0) {
 			this.showError(i18n(Key.musicPlayerErrorPlaylist));
-			this.state.isLoading = false;
+			return;
 		}
-		this.broadcastState();
-	}
-
-	private convertMetingSong(song: any): Song {
-		const title = song.name ?? song.title ?? i18n(Key.unknownSong);
-		const artist = song.artist ?? song.author ?? i18n(Key.unknownArtist);
-		let dur = song.duration ?? 0;
-		if (typeof dur === "string") {
-			dur = parseInt(dur, 10);
-		}
-		if (dur > 10000) {
-			dur = Math.floor(dur / 1000);
-		}
-		if (!Number.isFinite(dur) || dur <= 0) {
-			dur = 0;
-		}
-
-		return {
-			id:
-				typeof song.id === "string"
-					? parseInt(song.id, 10)
-					: (song.id ?? 0),
-			title,
-			artist,
-			cover: song.pic ?? "",
-			url: song.url ?? "",
-			duration: dur,
-		};
-	}
-
-	private loadLocalPlaylist(): void {
-		this.state.playlist = [...LOCAL_PLAYLIST];
-		if (this.state.playlist.length === 0) {
-			this.showError("本地播放列表为空");
-		} else {
-			this.loadSong(this.state.playlist[0], false);
-		}
+		this.loadSong(playlist[0], false);
 	}
 
 	private loadSong(song: Song, autoPlay = true): void {
-		if (!song) {
+		if (!song || !this.audio) {
 			return;
 		}
-		if (song.url !== this.state.currentSong.url) {
-			this.state.currentSong = { ...song };
-			if (song.url) {
-				this.state.isLoading = true;
-			} else {
-				this.state.isLoading = false;
-			}
-		}
-		this.state.willAutoPlay = autoPlay;
-		if (this.audio) {
-			if (this.audio.src && song.url) {
-				this.audio.src = "";
-			}
-			this.audio.src = getAssetPath(song.url);
-			this.audio.load();
+		clearTimeout(this.skipTimer);
+		this.state.currentSong = { ...song };
+		this.state.duration = song.duration;
+		this.state.currentTime = 0;
+		this.state.isLoading = autoPlay;
+		this.state.isPlaying = false;
+		this.state.autoplayFailed = false;
+		// 先显示歌单，等用户主动播放时再请求音频，避免打开博客就下载整首歌。
+		this.audio.preload = "none";
+		this.audio.src = getAssetPath(song.url);
+		if (autoPlay) {
+			this.play();
 		}
 		this.broadcastState();
 	}
@@ -388,7 +324,7 @@ class MusicPlayerStore {
 		if (this.state.isPlaying) {
 			this.audio.pause();
 		} else {
-			this.audio.play().catch(() => {});
+			this.play();
 		}
 	}
 
@@ -396,7 +332,15 @@ class MusicPlayerStore {
 		if (!this.audio || !this.state.currentSong.url) {
 			return;
 		}
-		this.audio.play().catch(() => {});
+		clearTimeout(this.skipTimer);
+		this.audio.play().catch((error) => {
+			if (error.name === "NotAllowedError") {
+				this.state.autoplayFailed = true;
+				this.state.isLoading = false;
+				this.state.isPlaying = false;
+				this.broadcastState();
+			}
+		});
 	}
 
 	pause(): void {
@@ -574,12 +518,13 @@ class MusicPlayerStore {
 	}
 
 	destroy(): void {
+		clearTimeout(this.skipTimer);
 		if (this.unregisterInteraction) {
 			this.unregisterInteraction();
 		}
 		if (this.audio) {
 			this.audio.pause();
-			this.audio.src = "";
+			this.audio.removeAttribute("src");
 			this.audio = null;
 		}
 		this.isInitialized = false;
